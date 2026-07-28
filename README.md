@@ -1,24 +1,24 @@
-# ETL Proyecto
+# ETL Project
 
-Este proyecto implementa un pipeline ETL (Extract, Transform, Load) para procesar transacciones financieras desde un archivo CSV, limpiar y transformar los datos, y generar un resumen en nuevos archivos CSV.
+This project implements an ETL (Extract, Transform, Load) pipeline that processes financial transactions from a CSV file, cleans and transforms the data, and generates a summary in new CSV files.
 
-## Estructura
+## Structure
 
-- `etl/`: Módulos del proceso ETL (extractor, transformer, loader, errors)
-- `data/`: Carpeta para archivos de entrada y salida CSV
-- `main.py`: Script principal para ejecutar el pipeline ETL
-- `requirements.txt`: Dependencias del proyecto
+- `etl/`: ETL process modules (extractor, transformer, loader, errors)
+- `data/`: Folder for input and output CSV files
+- `main.py`: Main script to run the ETL pipeline
+- `requirements.txt`: Project dependencies
 
-## Uso
+## Usage
 
-1. Coloca tu archivo `transacciones.csv` en la carpeta `data/`.
-2. Instala las dependencias:
+1. Place your `transacciones.csv` file in the `data/` folder.
+2. Install the dependencies:
    ```
    pip install -r requirements.txt
    ```
-3. Ejecuta el pipeline:
+3. Run the pipeline:
    ```
    python main.py
    ```
 
-Los archivos de salida serán `data/transformadas.csv` y `data/resumen.csv`.
+The output files will be `data/transformadas.csv` and `data/resumen.csv`.
