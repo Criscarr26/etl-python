@@ -1,24 +1,41 @@
-# ETL Project
+# Transaction ETL pipeline
 
-This project implements an ETL (Extract, Transform, Load) pipeline that processes financial transactions from a CSV file, cleans and transforms the data, and generates a summary in new CSV files.
+A small **Extract, Transform, Load** pipeline in Python and pandas. It reads raw financial transactions
+from a CSV, cleans them, converts every amount to US dollars and writes a summary by transaction type.
 
-## Structure
+The sample data (100 rows) is **synthetic** and deliberately dirty: missing amounts and currencies, mixed
+upper and lower case, and labels in two languages.
 
-- `etl/`: ETL process modules (extractor, transformer, loader, errors)
-- `data/`: Folder for input and output CSV files
-- `main.py`: Main script to run the ETL pipeline
-- `requirements.txt`: Project dependencies
+## What each stage does
 
-## Usage
+| Stage | File | Responsibility |
+|---|---|---|
+| Extract | `etl/extractor.py` | Reads the CSV and reports a missing or unreadable file |
+| Transform | `etl/transformer.py` | Drops incomplete rows, invalid dates and non-positive amounts; unifies transaction types; converts DOP and EUR to USD |
+| Load | `etl/loader.py` | Writes the clean rows and the summary |
 
-1. Place your `transacciones.csv` file in the `data/` folder.
-2. Install the dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-3. Run the pipeline:
-   ```
-   python main.py
-   ```
+Exchange rates are fixed constants, used for demonstration: 60 DOP and 0.91 EUR per dollar. Pass your own
+to `convert_currency(df, tasa={...})`.
 
-The output files will be `data/transformadas.csv` and `data/resumen.csv`.
+## Run
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+Input: `data/transacciones.csv`. Output: `data/transformadas.csv` (clean rows) and `data/resumen.csv`
+(total and average in USD by type).
+
+## Tests
+
+```bash
+pip install pytest
+python -m pytest -q
+```
+
+They cover row cleaning, label normalization, currency conversion and the summary.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

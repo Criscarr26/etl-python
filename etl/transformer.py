@@ -31,7 +31,8 @@ class TransactionTransformer:
     def convert_currency(self, df: pd.DataFrame, tasa=None) -> pd.DataFrame:
         try:
             if tasa is None:
-                tasa = {"USD": 1, "DOP": 60, "EUR": 1.1}
+                # Unidades de cada moneda por 1 USD (1 EUR = 1.10 USD)
+                tasa = {"USD": 1, "DOP": 60, "EUR": 1 / 1.1}
             df["moneda"] = df["moneda"].str.upper()
             df = df[df["moneda"].isin(tasa.keys())]
             df["monto_usd"] = df.apply(lambda row: row["monto"] / tasa[row["moneda"]], axis=1)
