@@ -21,4 +21,5 @@ if __name__ == "__main__":
         save_to_csv(summary, path_output_summary)
 
     except Exception as e:
-        print(f"❌ Error en ejecución del ETL: {e}")
+        print(f"ETL failed: {e}")
+        raise

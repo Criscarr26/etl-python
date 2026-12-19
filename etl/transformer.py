@@ -20,6 +20,7 @@ class TransactionTransformer:
             tipo_map = {
                 "retiro": "Retiro",
                 "deposito": "Depósito",
+                "depósito": "Depósito",
                 "deposit": "Depósito",
                 "transferencia": "Transferencia"
             }
@@ -31,14 +32,18 @@ class TransactionTransformer:
     def convert_currency(self, df: pd.DataFrame, tasa=None) -> pd.DataFrame:
         try:
             if tasa is None:
-                # Unidades de cada moneda por 1 USD (1 EUR = 1.10 USD)
+                # Units of each currency per 1 USD (1 EUR = 1.10 USD)
                 tasa = {"USD": 1, "DOP": 60, "EUR": 1 / 1.1}
-            df["moneda"] = df["moneda"].str.upper()
+            if not tasa or any(not isinstance(rate, (int, float)) or rate <= 0 for rate in tasa.values()):
+                raise InvalidTransactionError("Currency rates must be positive numbers.")
+            df["moneda"] = df["moneda"].str.strip().str.upper()
             df = df[df["moneda"].isin(tasa.keys())]
             df["monto_usd"] = df.apply(lambda row: row["monto"] / tasa[row["moneda"]], axis=1)
             return df
+        except InvalidTransactionError:
+            raise
         except Exception as e:
-            raise InvalidTransactionError(f"Error en conversión de moneda: {str(e)}")
+            raise InvalidTransactionError(f"Currency conversion failed: {e}") from e
 
 def generate_summary(df: pd.DataFrame) -> pd.DataFrame:
     try:
